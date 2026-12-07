@@ -163,6 +163,26 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 .js .rv{opacity:.2;transform:translateY(46px);filter:blur(6px);transition:opacity .9s var(--ease),transform .9s var(--ease),filter .9s var(--ease)}
 .js .rv.in{opacity:1;transform:none;filter:none}
 
+/* project viewer */
+.viewer{position:fixed;inset:0;z-index:80;background:rgba(255,248,250,.97);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);overflow-y:auto;overscroll-behavior:contain;animation:vin .5s var(--ease)}
+.viewer[hidden]{display:none}
+@keyframes vin{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+.vbar{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:calc(14px + env(safe-area-inset-top,0px)) var(--gutter-r) 14px var(--gutter-l);background:linear-gradient(var(--bg) 60%,rgba(255,248,250,0))}
+.vbar .nav2{display:flex;gap:8px}
+.vbtn{padding:10px 18px;border-radius:99px;border:1px solid var(--line);background:var(--glass);font:500 14px var(--f-body);transition:background .25s,color .25s}
+.vbtn:hover{background:var(--ink);color:#fff}
+.vbtn.close{background:var(--ink);color:#fff}.vbtn.close:hover{background:var(--rose)}
+.vin{max-width:1100px;margin:0 auto;padding:10px calc(var(--gutter-r) + 8px) calc(80px + env(safe-area-inset-bottom,0px)) calc(var(--gutter-l) + 8px)}
+.vhead{display:flex;flex-direction:column;gap:10px;margin:10px 0 36px}
+.vhead h2{font:600 clamp(36px,7vw,84px)/.98 var(--f-display);letter-spacing:-.045em;margin:0}
+.vhead p{margin:0;color:var(--mute);font-size:18px}
+.vhead .tag{align-self:flex-start}
+.vimgs{display:flex;flex-direction:column;gap:22px}
+.vimgs img{display:block;width:100%;height:auto;border-radius:22px;background:var(--blush);min-height:220px;box-shadow:0 30px 60px -34px rgba(236,95,140,.4)}
+.vfoot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:44px}
+body.vopen{overflow:hidden}
+.cur,.cur-dot{z-index:95}
+
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
@@ -226,91 +246,91 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
       </div>
 
       <div class="grid" id="grid">
-        <a class="card rv" data-cat="ux" href="https://www.behance.net/gallery/246426825/Media-Watcher-Website" target="_blank" rel="noopener" aria-label="Media Watcher Website, view on Behance">
+        <a class="card rv" data-cat="ux" data-slug="media-watcher-website" href="#project-media-watcher-website" aria-label="Media Watcher Website">
           <div class="tilt">
             <div class="art"><img src="assets/media-watcher-web.webp" alt="Media Watcher Website cover" loading="lazy" decoding="async"></div>
             <div class="meta"><div><h3>Media Watcher Website</h3><p>Website design</p></div><span class="tag">UI / UX</span></div>
           </div>
         </a>
-        <a class="card rv" data-cat="ux" href="https://www.behance.net/gallery/249690265/AML-Watcher-Website" target="_blank" rel="noopener" aria-label="AML Watcher Website, view on Behance">
+        <a class="card rv" data-cat="ux" data-slug="aml-watcher-website" href="#project-aml-watcher-website" aria-label="AML Watcher Website">
           <div class="tilt">
             <div class="art"><img src="assets/aml-watcher.webp" alt="AML Watcher Website cover" loading="lazy" decoding="async"></div>
             <div class="meta"><div><h3>AML Watcher Website</h3><p>Website design</p></div><span class="tag">UI / UX</span></div>
           </div>
         </a>
-        <a class="card rv" data-cat="gfx" href="https://www.behance.net/gallery/257397675/Media-Watcher-Social-Posts" target="_blank" rel="noopener" aria-label="Media Watcher Social Posts, view on Behance">
+        <a class="card rv" data-cat="gfx" data-slug="media-watcher-social-posts" href="#project-media-watcher-social-posts" aria-label="Media Watcher Social Posts">
           <div class="tilt">
             <div class="art"><img src="assets/media-watcher-social.webp" alt="Media Watcher Social Posts cover" loading="lazy" decoding="async"></div>
             <div class="meta"><div><h3>Media Watcher Social Posts</h3><p>Social media graphics</p></div><span class="tag">Graphic</span></div>
           </div>
         </a>
-        <a class="card rv" data-cat="gfx" href="https://www.behance.net/gallery/249699271/Newsletter-Infographics" target="_blank" rel="noopener" aria-label="Newsletter &amp; Infographics, view on Behance">
+        <a class="card rv" data-cat="gfx" data-slug="newsletter-infographics" href="#project-newsletter-infographics" aria-label="Newsletter &amp; Infographics">
           <div class="tilt">
             <div class="art"><img src="assets/newsletter.webp" alt="Newsletter &amp; Infographics cover" loading="lazy" decoding="async"></div>
             <div class="meta"><div><h3>Newsletter &amp; Infographics</h3><p>Newsletter and infographic design</p></div><span class="tag">Graphic</span></div>
           </div>
         </a>
-        <a class="card rv" data-cat="ux" href="https://www.behance.net/gallery/246395247/Starbucks-website-redesign" target="_blank" rel="noopener" aria-label="Starbucks website redesign, view on Behance">
+        <a class="card rv" data-cat="ux" data-slug="starbucks-website-redesign" href="#project-starbucks-website-redesign" aria-label="Starbucks website redesign">
           <div class="tilt">
             <div class="art"><img src="assets/starbucks.webp" alt="Starbucks website redesign cover" loading="lazy" decoding="async"></div>
             <div class="meta"><div><h3>Starbucks website redesign</h3><p>Website redesign</p></div><span class="tag">UI / UX</span></div>
           </div>
         </a>
-        <a class="card rv" data-cat="gfx" href="https://www.behance.net/gallery/249685955/Social-Media-Post" target="_blank" rel="noopener" aria-label="Social Media Post, view on Behance">
+        <a class="card rv" data-cat="gfx" data-slug="social-media-post" href="#project-social-media-post" aria-label="Social Media Post">
           <div class="tilt">
             <div class="art"><img src="assets/social-post.webp" alt="Social Media Post cover" loading="lazy" decoding="async"></div>
             <div class="meta"><div><h3>Social Media Post</h3><p>Social media graphics</p></div><span class="tag">Graphic</span></div>
           </div>
         </a>
-        <a class="card rv" data-cat="ux" href="https://www.behance.net/gallery/246395561/Travel-Agency-Website" target="_blank" rel="noopener" aria-label="Travel Agency Website, view on Behance">
+        <a class="card rv" data-cat="ux" data-slug="travel-agency-website" href="#project-travel-agency-website" aria-label="Travel Agency Website">
           <div class="tilt">
             <div class="art"><img src="assets/travel-agency.webp" alt="Travel Agency Website cover" loading="lazy" decoding="async"></div>
             <div class="meta"><div><h3>Travel Agency Website</h3><p>Website design</p></div><span class="tag">UI / UX</span></div>
           </div>
         </a>
-        <a class="card rv" data-cat="ux" href="https://www.behance.net/gallery/246395433/Howards-Hotdogs-Landing-Page" target="_blank" rel="noopener" aria-label="Howards Hotdogs Landing Page, view on Behance">
+        <a class="card rv" data-cat="ux" data-slug="howards-hotdogs-landing-page" href="#project-howards-hotdogs-landing-page" aria-label="Howards Hotdogs Landing Page">
           <div class="tilt">
             <div class="art"><img src="assets/howards.webp" alt="Howards Hotdogs Landing Page cover" loading="lazy" decoding="async"></div>
             <div class="meta"><div><h3>Howards Hotdogs Landing Page</h3><p>Landing page design</p></div><span class="tag">UI / UX</span></div>
           </div>
         </a>
-        <a class="card rv" data-cat="ux" href="https://www.behance.net/gallery/246395311/PuttpalCo-Landing-page" target="_blank" rel="noopener" aria-label="Puttpal.Co Landing page, view on Behance">
+        <a class="card rv" data-cat="ux" data-slug="puttpal-co-landing-page" href="#project-puttpal-co-landing-page" aria-label="Puttpal.Co Landing page">
           <div class="tilt">
             <div class="art"><img src="assets/puttpal.webp" alt="Puttpal.Co Landing page cover" loading="lazy" decoding="async"></div>
             <div class="meta"><div><h3>Puttpal.Co Landing page</h3><p>Landing page design</p></div><span class="tag">UI / UX</span></div>
           </div>
         </a>
-        <a class="card rv" data-cat="ux" href="https://www.behance.net/gallery/246394333/QuickBites" target="_blank" rel="noopener" aria-label="QuickBites, view on Behance">
+        <a class="card rv" data-cat="ux" data-slug="quickbites" href="#project-quickbites" aria-label="QuickBites">
           <div class="tilt">
             <div class="art"><img src="assets/quickbites.webp" alt="QuickBites cover" loading="lazy" decoding="async"></div>
             <div class="meta"><div><h3>QuickBites</h3><p>Web and app interface design</p></div><span class="tag">UI / UX</span></div>
           </div>
         </a>
-        <a class="card rv" data-cat="gfx" href="https://www.behance.net/gallery/182278845/Breakout-posters" target="_blank" rel="noopener" aria-label="Breakout posters, view on Behance">
+        <a class="card rv" data-cat="gfx" data-slug="breakout-posters" href="#project-breakout-posters" aria-label="Breakout posters">
           <div class="tilt">
             <div class="art"><img src="assets/breakout.webp" alt="Breakout posters cover" loading="lazy" decoding="async"></div>
             <div class="meta"><div><h3>Breakout posters</h3><p>Poster design</p></div><span class="tag">Graphic</span></div>
           </div>
         </a>
-        <a class="card rv" data-cat="ux" href="https://www.behance.net/gallery/182131931/LCWU-landing-page-Redesign" target="_blank" rel="noopener" aria-label="LCWU landing page Redesign, view on Behance">
+        <a class="card rv" data-cat="ux" data-slug="lcwu-landing-page-redesign" href="#project-lcwu-landing-page-redesign" aria-label="LCWU landing page Redesign">
           <div class="tilt">
             <div class="art"><img src="assets/lcwu.webp" alt="LCWU landing page Redesign cover" loading="lazy" decoding="async"></div>
             <div class="meta"><div><h3>LCWU landing page Redesign</h3><p>Landing page redesign</p></div><span class="tag">UI / UX</span></div>
           </div>
         </a>
-        <a class="card rv" data-cat="gfx" href="https://www.behance.net/gallery/181866793/Bachaa-Party-Rebranding" target="_blank" rel="noopener" aria-label="Bachaa Party Rebranding, view on Behance">
+        <a class="card rv" data-cat="gfx" data-slug="bachaa-party-rebranding" href="#project-bachaa-party-rebranding" aria-label="Bachaa Party Rebranding">
           <div class="tilt">
             <div class="art"><img src="assets/bachaa.jpg" alt="Bachaa Party Rebranding cover" loading="lazy" decoding="async"></div>
             <div class="meta"><div><h3>Bachaa Party Rebranding</h3><p>Rebranding</p></div><span class="tag">Graphic</span></div>
           </div>
         </a>
-        <a class="card rv" data-cat="gfx" href="https://www.behance.net/gallery/181865095/Travel-Posters" target="_blank" rel="noopener" aria-label="Travel Posters, view on Behance">
+        <a class="card rv" data-cat="gfx" data-slug="travel-posters" href="#project-travel-posters" aria-label="Travel Posters">
           <div class="tilt">
             <div class="art"><img src="assets/travel-posters.jpg" alt="Travel Posters cover" loading="lazy" decoding="async"></div>
             <div class="meta"><div><h3>Travel Posters</h3><p>Poster design</p></div><span class="tag">Graphic</span></div>
           </div>
         </a>
-        <a class="card rv" data-cat="gfx" href="https://www.behance.net/gallery/181863737/Movie-Poster" target="_blank" rel="noopener" aria-label="Movie Poster, view on Behance">
+        <a class="card rv" data-cat="gfx" data-slug="movie-poster" href="#project-movie-poster" aria-label="Movie Poster">
           <div class="tilt">
             <div class="art"><img src="assets/movie-poster.jpg" alt="Movie Poster cover" loading="lazy" decoding="async"></div>
             <div class="meta"><div><h3>Movie Poster</h3><p>Poster design</p></div><span class="tag">Graphic</span></div>
@@ -371,6 +391,18 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 </main>
 
 <footer><div class="wrap"><span>© 2026 Laiba Waheed</span><span>Graphic &amp; UI/UX design · Pakistan</span></div></footer>
+
+<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-labelledby="vtitle" hidden>
+  <div class="vbar">
+    <button class="vbtn close" id="vclose" type="button">← Back to work</button>
+    <div class="nav2"><button class="vbtn" id="vprev" type="button" aria-label="Previous project">‹ Prev</button><button class="vbtn" id="vnext" type="button" aria-label="Next project">Next ›</button></div>
+  </div>
+  <div class="vin">
+    <div class="vhead"><span class="tag" id="vtag"></span><h2 id="vtitle"></h2><p id="vdesc"></p></div>
+    <div class="vimgs" id="vimgs"></div>
+    <div class="vfoot"><button class="vbtn" id="vprev2" type="button">‹ Previous project</button><button class="vbtn" id="vnext2" type="button">Next project ›</button></div>
+  </div>
+</div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
@@ -572,6 +604,41 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
   frame(true);
   if(reduce){addEventListener('scroll',function(){frame(false)},{passive:true});addEventListener('resize',function(){frame(true)})}
   else requestAnimationFrame(loop);
+})();
+</script>
+<script>
+(function(){
+  var DATA={"media-watcher-website": ["work/media-watcher-web-1.webp"], "aml-watcher-website": ["work/aml-watcher-1.webp"], "media-watcher-social-posts": ["work/media-watcher-social-1.jpg"], "newsletter-infographics": ["work/newsletter-1.webp", "work/newsletter-2.webp", "work/newsletter-3.webp"], "starbucks-website-redesign": ["work/starbucks-1.webp"], "social-media-post": ["work/social-post-1.webp", "work/social-post-2.webp", "work/social-post-3.jpg", "work/social-post-4.jpg", "work/social-post-5.jpg", "work/social-post-6.jpg", "work/social-post-7.jpg", "work/social-post-8.jpg"], "travel-agency-website": ["work/travel-agency-1.webp", "work/travel-agency-2.webp"], "howards-hotdogs-landing-page": ["work/howards-1.webp"], "puttpal-co-landing-page": ["work/puttpal-1.webp"], "quickbites": ["work/quickbites-1.jpg"], "breakout-posters": ["work/breakout-1.webp", "work/breakout-2.webp", "work/breakout-3.webp", "work/breakout-4.webp"], "lcwu-landing-page-redesign": ["work/lcwu-1.webp", "work/lcwu-2.webp", "work/lcwu-3.webp"], "bachaa-party-rebranding": ["work/bachaa-1.webp", "work/bachaa-2.webp", "work/bachaa-3.webp"], "travel-posters": ["work/travel-posters-1.webp", "work/travel-posters-2.webp"], "movie-poster": ["work/movie-poster-1.webp"]};
+  var v=document.getElementById('viewer'),cards=[].slice.call(document.querySelectorAll('.card')),cur=-1,opener=null;
+  function vis(){return cards.filter(function(c){return !c.hidden})}
+  function open(slug,push){
+    var list=vis(),i=list.findIndex(function(c){return c.dataset.slug===slug});
+    if(i<0){list=cards;i=list.findIndex(function(c){return c.dataset.slug===slug});if(i<0)return}
+    var c=list[i];cur=i;
+    document.getElementById('vtitle').textContent=c.querySelector('h3').textContent;
+    document.getElementById('vdesc').textContent=c.querySelector('.meta p').textContent;
+    document.getElementById('vtag').textContent=c.querySelector('.tag').textContent;
+    var box=document.getElementById('vimgs');box.textContent='';
+    var t=c.querySelector('h3').textContent;
+    (DATA[slug]||[]).forEach(function(src,k){var im=new Image();im.src=src;im.alt=t+' · image '+(k+1);im.loading=k<2?'eager':'lazy';im.decoding='async';box.appendChild(im)});
+    v.hidden=false;v.scrollTop=0;document.body.classList.add('vopen');
+    if(push!==false){opener=opener||c;try{location.hash='project-'+slug}catch(e){}}
+    document.getElementById('vclose').focus({preventScroll:true});
+  }
+  function close(){
+    if(v.hidden)return;v.hidden=true;document.body.classList.remove('vopen');
+    try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
+    if(opener){opener.focus({preventScroll:true});opener=null}
+  }
+  function step(d){var list=vis();if(!list.length)return;var i=(cur+d+list.length)%list.length;open(list[i].dataset.slug)}
+  cards.forEach(function(c){c.addEventListener('click',function(e){e.preventDefault();opener=c;open(c.dataset.slug)})});
+  document.getElementById('vclose').addEventListener('click',close);
+  ['vprev','vprev2'].forEach(function(id){document.getElementById(id).addEventListener('click',function(){step(-1)})});
+  ['vnext','vnext2'].forEach(function(id){document.getElementById(id).addEventListener('click',function(){step(1)})});
+  document.addEventListener('keydown',function(e){if(v.hidden)return;if(e.key==='Escape')close();else if(e.key==='ArrowRight')step(1);else if(e.key==='ArrowLeft')step(-1)});
+  v.addEventListener('click',function(e){if(e.target===v)close()});
+  function fromHash(){var m=location.hash.match(/^#project-(.+)$/);if(m)open(m[1],false);else if(!v.hidden){v.hidden=true;document.body.classList.remove('vopen')}}
+  addEventListener('hashchange',fromHash);fromHash();
 })();
 </script>
 
