@@ -117,57 +117,12 @@ h2{font:600 clamp(38px,6.2vw,90px)/.98 var(--f-display);letter-spacing:-.04em;ma
 .art{position:relative;aspect-ratio:4/3.2;border-radius:28px;overflow:hidden;transform-style:preserve-3d;box-shadow:0 30px 60px -28px rgba(236,95,140,.35),0 2px 0 rgba(255,255,255,.7) inset}
 .art::after{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.55),transparent 55%);opacity:0;transition:opacity .3s;pointer-events:none}
 .card.live .art::after{opacity:1}
-.art>*{position:absolute}
-.z1{transform:translateZ(30px)}.z2{transform:translateZ(60px)}.z3{transform:translateZ(95px)}
 .meta{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;padding:22px 6px 0;transform:translateZ(20px)}
 .meta h3{font:600 clamp(24px,2.6vw,32px) var(--f-display);letter-spacing:-.03em;margin:0}
 .meta p{margin:4px 0 0;color:var(--mute);font-size:15px}
 .tag{font:500 12px var(--f-body);border-radius:99px;padding:6px 14px;color:var(--ink);white-space:nowrap;background:var(--blush)}
 
-.a1{background:linear-gradient(155deg,#ffd9e6,#e6dcff)}
-.ph{left:50%;top:9%;width:36%;aspect-ratio:9/18.5;margin-left:-18%;border-radius:24px;background:#fff;padding:10px;box-shadow:0 30px 50px -12px rgba(120,60,110,.35)}
-.ph .bal{height:34%;border-radius:14px;background:linear-gradient(135deg,#f2a0bd,var(--rose));margin-bottom:8px;padding:9px;font:700 11px var(--f-display);color:#fff}
-.ph .bal small{display:block;font:400 7px var(--f-body);opacity:.85;letter-spacing:.06em}
-.ph .row{height:9%;border-radius:8px;background:#f6edf3;margin-bottom:6px}
-.ph .row:nth-child(4){width:70%}
-.pill1{left:8%;top:24%;padding:8px 14px;border-radius:99px;background:#fff;font:700 12px var(--f-body);box-shadow:0 10px 20px -8px rgba(120,60,110,.3)}
-.pill2{right:7%;bottom:18%;padding:8px 14px;border-radius:14px;background:var(--ink);color:#fff;font:500 12px var(--f-body)}
-
-.a2{background:var(--peach)}
-.a2 .c1{left:14%;top:16%;width:46%;aspect-ratio:1;border-radius:50%;background:var(--rose)}
-.a2 .c2{left:38%;top:30%;width:46%;aspect-ratio:1;border-radius:50%;background:var(--lilac);mix-blend-mode:multiply}
-.a2 .kl{left:9%;bottom:6%;font:italic 400 clamp(64px,12vw,150px)/.8 var(--f-serif);color:var(--ink)}
-.a2 .sm{right:8%;top:10%;font:500 11px var(--f-body);letter-spacing:.1em;color:var(--ink);text-transform:uppercase;text-align:right;line-height:1.7}
-
-.a3{background:linear-gradient(145deg,#e6dcff,#ffe5ef)}
-.dash{left:8%;right:8%;top:12%;bottom:12%;border-radius:20px;background:rgba(255,255,255,.88);padding:16px;display:grid;grid-template-columns:1.5fr 1fr;grid-template-rows:auto 1fr;gap:10px;box-shadow:0 24px 40px -18px rgba(90,60,150,.35)}
-.dash .t{grid-column:1/3;display:flex;justify-content:space-between;font:500 10px var(--f-body);color:var(--mute);letter-spacing:.08em}
-.dash .bars{display:flex;align-items:flex-end;gap:6px;border-radius:12px;background:#fbf3f7;padding:10px}
-.dash .bars i{flex:1;border-radius:6px;background:linear-gradient(var(--rose),#f6b4cb);height:var(--h);transform-origin:bottom;animation:grow 2.6s var(--ease) infinite alternate;animation-delay:calc(var(--d)*180ms)}
-@keyframes grow{from{transform:scaleY(.55)}to{transform:scaleY(1)}}
-.dash .ring{border-radius:12px;background:#fbf3f7;display:grid;place-items:center}
-.dash .ring b{width:62%;aspect-ratio:1;border-radius:50%;background:conic-gradient(var(--rose) 0 68%,#f0dfe8 0);-webkit-mask:radial-gradient(circle,transparent 58%,#000 60%);mask:radial-gradient(circle,transparent 58%,#000 60%);animation:spin 9s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-
-.a4{background:var(--blush);overflow:hidden}
-.a4 .st{inset:-20%;background:repeating-linear-gradient(-35deg,var(--blush) 0 26px,#fff 26px 52px);animation:drift 14s linear infinite}
-@keyframes drift{to{transform:translate(52px,0)}}
-.a4 .big{left:7%;bottom:3%;font:italic 400 clamp(90px,18vw,220px)/.8 var(--f-serif);color:var(--rose)}
-.a4 .cir{right:9%;top:11%;width:24%;aspect-ratio:1;border-radius:50%;background:var(--ink)}
-
-.a5{background:linear-gradient(150deg,#fff1f6,#efe8ff)}
-.sys{left:7%;right:7%;top:9%;bottom:9%;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,1fr);gap:10px}
-.sys i{border-radius:16px;background:var(--c);animation:pop 3.6s var(--ease) infinite;animation-delay:calc(var(--k)*140ms)}
-.sys i:nth-child(3n){border-radius:99px}
-.sys i:nth-child(5n){border-radius:6px}
-@keyframes pop{0%,100%{transform:scale(1)}50%{transform:scale(.88)}}
-
-.a6{background:linear-gradient(120deg,#ffe5d6,#ffd9e6 55%,#e6dcff)}
-.bk{left:50%;top:50%;width:38%;aspect-ratio:3/4.2;margin:-27% 0 0 -19%;background:var(--ink);border-radius:3px 12px 12px 3px;box-shadow:-10px 18px 0 -2px rgba(43,32,48,.18),0 40px 50px -10px rgba(43,32,48,.45);padding:12% 10%;color:#fff;transform:translateZ(60px) rotateY(-14deg)}
-.bk b{display:block;font:italic 400 clamp(22px,4vw,44px)/.95 var(--f-serif)}
-.bk small{position:absolute;left:10%;bottom:9%;font:400 8px var(--f-body);letter-spacing:.14em;opacity:.7}
-.bk em{position:absolute;right:-12%;top:14%;width:44%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 30% 30%,#ffc5d9,var(--rose) 70%);font-style:normal}
-
+.art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;background:var(--blush)}
 /* about */
 .about{display:grid;gap:56px;align-items:start}
 @media(min-width:900px){.about{grid-template-columns:1.1fr .9fr;gap:90px}}
@@ -240,7 +195,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
         <span class="ln">everything between.</span>
       </h1>
       <div class="hero-foot">
-        <p>Graphic and UI/UX designer from Pakistan with 2+ years across identity, print and product. I turn <strong>fuzzy briefs into soft, clear, useful design</strong>.</p>
+        <p>Graphic and UI/UX designer from Pakistan with 2+ years across websites, social media graphics and posters. I turn <strong>fuzzy briefs into soft, clear, useful design</strong>.</p>
         <div class="hero-cta">
           <a class="btn mag" href="#work">See my work ↓</a>
           <a class="btn ghost mag" href="#contact">Say hello</a>
@@ -251,8 +206,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 
   <div class="marquee" aria-label="Disciplines">
     <div class="track">
-      <span>Brand identity</span><span>Product design</span><span>Motion</span><span>Type systems</span><span>Design systems</span><span>Packaging</span><span>Prototyping</span><span>Illustration</span>
-      <span>Brand identity</span><span>Product design</span><span>Motion</span><span>Type systems</span><span>Design systems</span><span>Packaging</span><span>Prototyping</span><span>Illustration</span>
+      <span>Websites</span><span>Landing pages</span><span>Social media</span><span>Posters</span><span>Rebranding</span><span>Infographics</span><span>Newsletters</span><span>UI design</span>
+      <span>Websites</span><span>Landing pages</span><span>Social media</span><span>Posters</span><span>Rebranding</span><span>Infographics</span><span>Newsletters</span><span>UI design</span>
     </div>
   </div>
 
@@ -260,7 +215,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
     <div class="wrap">
       <div class="sec-head rv">
         <div>
-          <div class="eyebrow">Selected work · sample projects, real ones coming</div>
+          <div class="eyebrow">Selected work · from my Behance</div>
           <h2>Work, <em class="s">softly</em> moving.</h2>
         </div>
         <div class="filters" role="group" aria-label="Filter projects">
@@ -271,70 +226,94 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
       </div>
 
       <div class="grid" id="grid">
-        <a class="card rv" data-cat="ux" href="#contact" aria-label="Northline, mobile banking redesign">
+        <a class="card rv" data-cat="ux" href="https://www.behance.net/gallery/246426825/Media-Watcher-Website" target="_blank" rel="noopener" aria-label="Media Watcher Website, view on Behance">
           <div class="tilt">
-            <div class="art a1">
-              <div class="pill1 z2">+ €2,480.00</div>
-              <div class="ph z3"><div class="bal"><small>TOTAL BALANCE</small>€18,420</div><div class="row"></div><div class="row"></div><div class="row"></div></div>
-              <div class="pill2 z3">Saved 12%</div>
-            </div>
-            <div class="meta"><div><h3>Northline</h3><p>Mobile banking, rebuilt around one question</p></div><span class="tag">UI / UX · 2025</span></div>
+            <div class="art"><img src="assets/media-watcher-web.webp" alt="Media Watcher Website cover" loading="lazy" decoding="async"></div>
+            <div class="meta"><div><h3>Media Watcher Website</h3><p>Website design</p></div><span class="tag">UI / UX</span></div>
           </div>
         </a>
-
-        <a class="card rv" data-cat="gfx" href="#contact" aria-label="Kiln, ceramics brand identity">
+        <a class="card rv" data-cat="ux" href="https://www.behance.net/gallery/249690265/AML-Watcher-Website" target="_blank" rel="noopener" aria-label="AML Watcher Website, view on Behance">
           <div class="tilt">
-            <div class="art a2">
-              <div class="c1 z1"></div><div class="c2 z2"></div>
-              <div class="sm z1">Kiln Studio<br>Est. 2019</div>
-              <div class="kl z3">Kiln</div>
-            </div>
-            <div class="meta"><div><h3>Kiln</h3><p>Identity and packaging for a ceramics studio</p></div><span class="tag">Graphic · 2024</span></div>
+            <div class="art"><img src="assets/aml-watcher.webp" alt="AML Watcher Website cover" loading="lazy" decoding="async"></div>
+            <div class="meta"><div><h3>AML Watcher Website</h3><p>Website design</p></div><span class="tag">UI / UX</span></div>
           </div>
         </a>
-
-        <a class="card rv" data-cat="ux" href="#contact" aria-label="Pulse, fitness analytics dashboard">
+        <a class="card rv" data-cat="gfx" href="https://www.behance.net/gallery/257397675/Media-Watcher-Social-Posts" target="_blank" rel="noopener" aria-label="Media Watcher Social Posts, view on Behance">
           <div class="tilt">
-            <div class="art a3">
-              <div class="dash z2">
-                <div class="t"><span>WEEK 42 · LOAD</span><span>68%</span></div>
-                <div class="bars"><i style="--h:40%;--d:0"></i><i style="--h:65%;--d:1"></i><i style="--h:50%;--d:2"></i><i style="--h:85%;--d:3"></i><i style="--h:60%;--d:4"></i><i style="--h:95%;--d:5"></i><i style="--h:72%;--d:6"></i></div>
-                <div class="ring"><b></b></div>
-              </div>
-            </div>
-            <div class="meta"><div><h3>Pulse</h3><p>Training analytics coaches read in five seconds</p></div><span class="tag">UI / UX · 2024</span></div>
+            <div class="art"><img src="assets/media-watcher-social.webp" alt="Media Watcher Social Posts cover" loading="lazy" decoding="async"></div>
+            <div class="meta"><div><h3>Media Watcher Social Posts</h3><p>Social media graphics</p></div><span class="tag">Graphic</span></div>
           </div>
         </a>
-
-        <a class="card rv" data-cat="gfx" href="#contact" aria-label="Tidemark, poster series">
+        <a class="card rv" data-cat="gfx" href="https://www.behance.net/gallery/249699271/Newsletter-Infographics" target="_blank" rel="noopener" aria-label="Newsletter &amp; Infographics, view on Behance">
           <div class="tilt">
-            <div class="art a4">
-              <div class="st"></div><div class="cir z2"></div>
-              <div class="big z3">Tide</div>
-            </div>
-            <div class="meta"><div><h3>Tidemark</h3><p>Twelve posters for a coastal film festival</p></div><span class="tag">Graphic · 2024</span></div>
+            <div class="art"><img src="assets/newsletter.webp" alt="Newsletter &amp; Infographics cover" loading="lazy" decoding="async"></div>
+            <div class="meta"><div><h3>Newsletter &amp; Infographics</h3><p>Newsletter and infographic design</p></div><span class="tag">Graphic</span></div>
           </div>
         </a>
-
-        <a class="card rv" data-cat="ux" href="#contact" aria-label="Orbit, design system">
+        <a class="card rv" data-cat="ux" href="https://www.behance.net/gallery/246395247/Starbucks-website-redesign" target="_blank" rel="noopener" aria-label="Starbucks website redesign, view on Behance">
           <div class="tilt">
-            <div class="art a5">
-              <div class="sys z2">
-                <i style="--c:#ec5f8c;--k:0"></i><i style="--c:#dccfff;--k:1"></i><i style="--c:#ffd9e6;--k:2"></i><i style="--c:#2b2030;--k:3"></i>
-                <i style="--c:#ffe5d6;--k:4"></i><i style="--c:#ec5f8c;--k:5"></i><i style="--c:#c8b6ff;--k:6"></i><i style="--c:#ffd9e6;--k:7"></i>
-                <i style="--c:#dccfff;--k:8"></i><i style="--c:#ffe5d6;--k:9"></i><i style="--c:#ec5f8c;--k:10"></i><i style="--c:#2b2030;--k:11"></i>
-              </div>
-            </div>
-            <div class="meta"><div><h3>Orbit</h3><p>A 140-component design system for six product teams</p></div><span class="tag">UI / UX · 2023</span></div>
+            <div class="art"><img src="assets/starbucks.webp" alt="Starbucks website redesign cover" loading="lazy" decoding="async"></div>
+            <div class="meta"><div><h3>Starbucks website redesign</h3><p>Website redesign</p></div><span class="tag">UI / UX</span></div>
           </div>
         </a>
-
-        <a class="card rv" data-cat="gfx" href="#contact" aria-label="Fieldnotes, editorial book design">
+        <a class="card rv" data-cat="gfx" href="https://www.behance.net/gallery/249685955/Social-Media-Post" target="_blank" rel="noopener" aria-label="Social Media Post, view on Behance">
           <div class="tilt">
-            <div class="art a6">
-              <div class="bk"><b>Field<br>notes</b><em></em><small>VOL. 03 · ESSAYS</small></div>
-            </div>
-            <div class="meta"><div><h3>Fieldnotes</h3><p>Cover and layout for an essay collection</p></div><span class="tag">Graphic · 2023</span></div>
+            <div class="art"><img src="assets/social-post.webp" alt="Social Media Post cover" loading="lazy" decoding="async"></div>
+            <div class="meta"><div><h3>Social Media Post</h3><p>Social media graphics</p></div><span class="tag">Graphic</span></div>
+          </div>
+        </a>
+        <a class="card rv" data-cat="ux" href="https://www.behance.net/gallery/246395561/Travel-Agency-Website" target="_blank" rel="noopener" aria-label="Travel Agency Website, view on Behance">
+          <div class="tilt">
+            <div class="art"><img src="assets/travel-agency.webp" alt="Travel Agency Website cover" loading="lazy" decoding="async"></div>
+            <div class="meta"><div><h3>Travel Agency Website</h3><p>Website design</p></div><span class="tag">UI / UX</span></div>
+          </div>
+        </a>
+        <a class="card rv" data-cat="ux" href="https://www.behance.net/gallery/246395433/Howards-Hotdogs-Landing-Page" target="_blank" rel="noopener" aria-label="Howards Hotdogs Landing Page, view on Behance">
+          <div class="tilt">
+            <div class="art"><img src="assets/howards.webp" alt="Howards Hotdogs Landing Page cover" loading="lazy" decoding="async"></div>
+            <div class="meta"><div><h3>Howards Hotdogs Landing Page</h3><p>Landing page design</p></div><span class="tag">UI / UX</span></div>
+          </div>
+        </a>
+        <a class="card rv" data-cat="ux" href="https://www.behance.net/gallery/246395311/PuttpalCo-Landing-page" target="_blank" rel="noopener" aria-label="Puttpal.Co Landing page, view on Behance">
+          <div class="tilt">
+            <div class="art"><img src="assets/puttpal.webp" alt="Puttpal.Co Landing page cover" loading="lazy" decoding="async"></div>
+            <div class="meta"><div><h3>Puttpal.Co Landing page</h3><p>Landing page design</p></div><span class="tag">UI / UX</span></div>
+          </div>
+        </a>
+        <a class="card rv" data-cat="ux" href="https://www.behance.net/gallery/246394333/QuickBites" target="_blank" rel="noopener" aria-label="QuickBites, view on Behance">
+          <div class="tilt">
+            <div class="art"><img src="assets/quickbites.webp" alt="QuickBites cover" loading="lazy" decoding="async"></div>
+            <div class="meta"><div><h3>QuickBites</h3><p>Web and app interface design</p></div><span class="tag">UI / UX</span></div>
+          </div>
+        </a>
+        <a class="card rv" data-cat="gfx" href="https://www.behance.net/gallery/182278845/Breakout-posters" target="_blank" rel="noopener" aria-label="Breakout posters, view on Behance">
+          <div class="tilt">
+            <div class="art"><img src="assets/breakout.webp" alt="Breakout posters cover" loading="lazy" decoding="async"></div>
+            <div class="meta"><div><h3>Breakout posters</h3><p>Poster design</p></div><span class="tag">Graphic</span></div>
+          </div>
+        </a>
+        <a class="card rv" data-cat="ux" href="https://www.behance.net/gallery/182131931/LCWU-landing-page-Redesign" target="_blank" rel="noopener" aria-label="LCWU landing page Redesign, view on Behance">
+          <div class="tilt">
+            <div class="art"><img src="assets/lcwu.webp" alt="LCWU landing page Redesign cover" loading="lazy" decoding="async"></div>
+            <div class="meta"><div><h3>LCWU landing page Redesign</h3><p>Landing page redesign</p></div><span class="tag">UI / UX</span></div>
+          </div>
+        </a>
+        <a class="card rv" data-cat="gfx" href="https://www.behance.net/gallery/181866793/Bachaa-Party-Rebranding" target="_blank" rel="noopener" aria-label="Bachaa Party Rebranding, view on Behance">
+          <div class="tilt">
+            <div class="art"><img src="assets/bachaa.jpg" alt="Bachaa Party Rebranding cover" loading="lazy" decoding="async"></div>
+            <div class="meta"><div><h3>Bachaa Party Rebranding</h3><p>Rebranding</p></div><span class="tag">Graphic</span></div>
+          </div>
+        </a>
+        <a class="card rv" data-cat="gfx" href="https://www.behance.net/gallery/181865095/Travel-Posters" target="_blank" rel="noopener" aria-label="Travel Posters, view on Behance">
+          <div class="tilt">
+            <div class="art"><img src="assets/travel-posters.jpg" alt="Travel Posters cover" loading="lazy" decoding="async"></div>
+            <div class="meta"><div><h3>Travel Posters</h3><p>Poster design</p></div><span class="tag">Graphic</span></div>
+          </div>
+        </a>
+        <a class="card rv" data-cat="gfx" href="https://www.behance.net/gallery/181863737/Movie-Poster" target="_blank" rel="noopener" aria-label="Movie Poster, view on Behance">
+          <div class="tilt">
+            <div class="art"><img src="assets/movie-poster.jpg" alt="Movie Poster cover" loading="lazy" decoding="async"></div>
+            <div class="meta"><div><h3>Movie Poster</h3><p>Poster design</p></div><span class="tag">Graphic</span></div>
           </div>
         </a>
       </div>
@@ -349,16 +328,16 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
         <p class="rv">I'm Laiba Waheed, a designer based in Pakistan. For the past two-plus years I've worked on brand visuals, graphics and app and web interfaces, and I like checking every design against a real screen before calling it done.</p>
         <div class="stats rv">
           <div><b data-count="2" data-suf="+">2+</b><small>Years</small></div>
-          <div><b data-count="2">2</b><small>Disciplines</small></div>
+          <div><b data-count="15">15</b><small>Projects on Behance</small></div>
           <div><b>PK</b><small>Based in Pakistan</small></div>
         </div>
       </div>
       <div class="panel rv">
-        <div class="cap"><h4>Brand &amp; graphic</h4><span>Identity · Print · Packaging</span></div>
-        <div class="cap"><h4>Product design</h4><span>Research · Flows · UI</span></div>
-        <div class="cap"><h4>Design systems</h4><span>Tokens · Components · Docs</span></div>
-        <div class="cap"><h4>Motion</h4><span>Prototypes · Loops</span></div>
-        <div class="cap"><h4>Toolkit</h4><span>Figma · Illustrator · Photoshop</span></div>
+        <div class="cap"><h4>Websites &amp; landing pages</h4><span>UI · Layout · Redesigns</span></div>
+        <div class="cap"><h4>Social media</h4><span>Posts · Campaign graphics</span></div>
+        <div class="cap"><h4>Posters &amp; print</h4><span>Event · Movie · Travel</span></div>
+        <div class="cap"><h4>Branding</h4><span>Rebranding · Identity</span></div>
+        <div class="cap"><h4>Infographics</h4><span>Newsletters · Data stories</span></div>
       </div>
     </div>
   </section>
@@ -370,10 +349,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
         <p class="lede">You see work in progress at every stage, in a shared file, not only at the end.</p>
       </div>
       <div class="steps">
-        <div class="step rv"><div><span class="n">One</span><small>Week 1</small></div><div><h3>Listen</h3><p>Calls, a look at what exists, and a one-page brief we both agree on.</p></div></div>
-        <div class="step rv"><div><span class="n">Two</span><small>Weeks 2–3</small></div><div><h3>Shape</h3><p>Moodboards, type and colour tests, flows and low-fidelity screens. Three directions, then one.</p></div></div>
-        <div class="step rv"><div><span class="n">Three</span><small>Weeks 4–7</small></div><div><h3>Build</h3><p>High-fidelity design, motion and a clickable prototype tested with real users.</p></div></div>
-        <div class="step rv"><div><span class="n">Four</span><small>Weeks 8–10</small></div><div><h3>Ship</h3><p>Handoff with tokens, specs and files named so developers and printers never have to ask.</p></div></div>
+        <div class="step rv"><div><span class="n">One</span></div><div><h3>Listen</h3><p>Calls, a look at what exists, and a one-page brief we both agree on.</p></div></div>
+        <div class="step rv"><div><span class="n">Two</span></div><div><h3>Shape</h3><p>Moodboards, type and colour tests, flows and low-fidelity screens. Three directions, then one.</p></div></div>
+        <div class="step rv"><div><span class="n">Three</span></div><div><h3>Build</h3><p>High-fidelity design, motion and a clickable prototype tested with real users.</p></div></div>
+        <div class="step rv"><div><span class="n">Four</span></div><div><h3>Ship</h3><p>Handoff with tokens, specs and files named so developers and printers never have to ask.</p></div></div>
       </div>
     </div>
   </section>
@@ -457,7 +436,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
       c.classList.add('live');
     });
     c.addEventListener('pointerleave',function(){t.style.setProperty('--rx','0deg');t.style.setProperty('--ry','0deg');c.classList.remove('live')});
-    c.addEventListener('click',function(e){e.preventDefault();document.getElementById('contact').scrollIntoView({behavior:reduce?'auto':'smooth'})});
   });
 
   var cur=document.getElementById('cur'),dot=document.getElementById('dot');
