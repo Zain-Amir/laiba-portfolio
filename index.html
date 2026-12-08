@@ -140,16 +140,19 @@ h2{font:600 clamp(38px,6.2vw,90px)/.98 var(--f-display);letter-spacing:-.04em;ma
 .stats b{display:block;font:italic 400 clamp(40px,5.4vw,70px)/1 var(--f-serif);color:var(--rose);font-variant-numeric:tabular-nums}
 .stats small{font-size:13px;color:var(--mute)}
 
-/* process */
-.steps{display:grid;gap:18px;grid-template-columns:1fr;perspective:1400px}
-@media(min-width:700px){.steps{grid-template-columns:1fr 1fr}}
-@media(min-width:1100px){.steps{grid-template-columns:repeat(4,1fr)}}
-.step{background:var(--glass);border:1px solid var(--line);border-radius:26px;padding:28px 26px 30px;min-height:280px;display:flex;flex-direction:column;justify-content:space-between;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:transform .7s var(--ease),background .3s,box-shadow .5s;transform-style:preserve-3d}
-.step:hover{transform:rotateY(-10deg) rotateX(6deg) translateZ(20px);background:#fff;box-shadow:0 30px 50px -24px rgba(236,95,140,.4)}
-.step .n{font:italic 400 28px var(--f-serif);color:var(--rose)}
-.step small{display:block;font-size:12px;color:var(--mute);margin-top:2px}
-.step h3{font:600 32px/1 var(--f-display);letter-spacing:-.04em;margin:0 0 10px}
-.step p{margin:0;color:var(--mute);font-size:15px}
+/* process: cards stack on top of each other as you scroll */
+.steps{display:block;position:relative}
+.step{position:sticky;top:calc(88px + var(--i)*22px);min-height:300px;margin-bottom:26px;padding:30px 26px;border-radius:30px;border:1px solid var(--line);background:var(--bgc,#fff);display:grid;grid-template-columns:1fr;gap:24px;transform-origin:50% 0;will-change:transform;box-shadow:0 -24px 50px -34px rgba(236,95,140,.45)}
+.step:nth-child(1){--i:0;--bgc:#ffe1ec}
+.step:nth-child(2){--i:1;--bgc:#e8dfff}
+.step:nth-child(3){--i:2;--bgc:#ffe8da}
+.step:nth-child(4){--i:3;--bgc:#fff;margin-bottom:0}
+@media(min-width:800px){.step{grid-template-columns:.8fr 1.2fr;gap:40px;min-height:340px;padding:46px 52px;top:calc(100px + var(--i)*28px)}}
+.step>div:first-child{align-self:start}
+.step>div:last-child{align-self:end}
+.step .n{font:italic 400 clamp(52px,8vw,112px)/.9 var(--f-serif);color:var(--rose)}
+.step h3{font:600 clamp(34px,4.6vw,64px)/1 var(--f-display);letter-spacing:-.045em;margin:0 0 14px}
+.step p{margin:0;color:#4a3a50;font-size:clamp(16px,1.6vw,19px);max-width:46ch}
 
 /* contact */
 .contact{text-align:center;padding-block:clamp(100px,16vw,210px) 60px}
@@ -367,10 +370,10 @@ body.vopen{overflow:hidden}
         <p class="lede">You see work in progress at every stage, in a shared file, not only at the end.</p>
       </div>
       <div class="steps">
-        <div class="step rv"><div><span class="n">One</span></div><div><h3>Listen</h3><p>Calls, a look at what exists, and a one-page brief we both agree on.</p></div></div>
-        <div class="step rv"><div><span class="n">Two</span></div><div><h3>Shape</h3><p>Moodboards, type and colour tests, flows and low-fidelity screens. Three directions, then one.</p></div></div>
-        <div class="step rv"><div><span class="n">Three</span></div><div><h3>Build</h3><p>High-fidelity design, motion and a clickable prototype tested with real users.</p></div></div>
-        <div class="step rv"><div><span class="n">Four</span></div><div><h3>Ship</h3><p>Handoff with tokens, specs and files named so developers and printers never have to ask.</p></div></div>
+        <div class="step"><div><span class="n">One</span></div><div><h3>Listen</h3><p>Calls, a look at what exists, and a one-page brief we both agree on.</p></div></div>
+        <div class="step"><div><span class="n">Two</span></div><div><h3>Shape</h3><p>Moodboards, type and colour tests, flows and low-fidelity screens. Three directions, then one.</p></div></div>
+        <div class="step"><div><span class="n">Three</span></div><div><h3>Build</h3><p>High-fidelity design, motion and a clickable prototype tested with real users.</p></div></div>
+        <div class="step"><div><span class="n">Four</span></div><div><h3>Ship</h3><p>Handoff with tokens, specs and files named so developers and printers never have to ask.</p></div></div>
       </div>
     </div>
   </section>
@@ -636,6 +639,24 @@ body.vopen{overflow:hidden}
   v.addEventListener('click',function(e){if(e.target===v)close()});
   function fromHash(){var m=location.hash.match(/^#project-(.+)$/);if(m)open(m[1],false);else if(!v.hidden){v.hidden=true;document.body.classList.remove('vopen')}}
   addEventListener('hashchange',fromHash);fromHash();
+})();
+</script>
+<script>
+(function(){
+  var steps=[].slice.call(document.querySelectorAll('.step'));
+  if(!steps.length||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var tick=false;
+  function stack(){
+    tick=false;
+    steps.forEach(function(el,i){
+      var nx=steps[i+1];if(!nx){el.style.transform='';return}
+      var top=parseFloat(getComputedStyle(el).top)||0,gap=parseFloat(getComputedStyle(nx).top)-top;
+      var p=1-Math.max(0,Math.min(1,(nx.getBoundingClientRect().top-(top+gap))/el.offsetHeight));
+      el.style.transform=p>0?'scale('+(1-p*.06).toFixed(4)+')':'';
+    });
+  }
+  function req(){if(!tick){tick=true;requestAnimationFrame(stack)}}
+  addEventListener('scroll',req,{passive:true});addEventListener('resize',req);stack();
 })();
 </script>
 
